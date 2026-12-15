@@ -56,6 +56,7 @@
     nav {
       margin: 20px 0;
     }
+    select,
     button,
     input,
     textarea {
@@ -102,6 +103,7 @@
       display: block;
       margin: 10px 0;
     }
+    select,
     input,
     textarea {
       display: block;
@@ -111,6 +113,39 @@
     }
     textarea {
       resize: vertical;
+    }
+    #stage {
+      display: block;
+      padding: 16px;
+      background: #d8ece6;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    #companyInputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+      gap: 0 15px;
+    }
+    #companyInputs label {
+      margin-top: 0;
+    }
+    #mockup {
+      padding: 20px;
+      border-radius: 12px;
+      background: #143e40;
+      color: white;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #mockup img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: contain;
+      margin: 14px 0;
+    }
+    #mockup strong {
+      display: block;
+      font-size: 22px;
     }
     #fact {
       padding: 13px 16px;
@@ -178,11 +213,23 @@
       <header><b>Wow-GTM　/　iDoris e-Staff</b><span id="saved">本机工作稿</span></header>
       <h1>本周要验证哪一个行为？</h1>
       <p>
-        按产品独立记录。Ice 整理线索，Niran 比较替代方案，Mali
-        汇总决策。先用测试账号演示，再请真实用户试做。没有证据的数字留空。这里不会发布、私信或调用模型。
+        六人共用一份企业资料，各产品独立记录实验。先用测试账号演示，再请真实用户试做。没有证据的数字留空。这里不会发布、私信或调用模型。
       </p>
+      <section>
+        <details id="companyPanel">
+          <summary><b>全员入职 · 企业知识库</b>　<span id="version"></span></summary>
+          <p>
+            每个浏览器工作区只用于一家企业。仅填可公开或已获准共享的摘要，不会自动抓取链接。修改资料会撤销所有产品当前的审核，历史交接单保持原样。
+          </p>
+          <div id="companyInputs"></div>
+          <button id="verify">核准为六人共用版本</button>
+          <small id="companyStatus"></small>
+        </details>
+      </section>
       <nav id="tabs"></nav>
       <div id="fact"></div>
+      <p id="handoff" hidden></p>
+      <b id="stage" aria-live="polite"></b>
       <div class="grid">
         <div>
           <section>
@@ -200,6 +247,8 @@
               ></textarea>
             </label>
             <label>什么结果会让我们改路？<input id="stop" placeholder="写出反例或停止条件" /></label>
+            <h2>Beam · 渠道策划</h2>
+            <p>选一个渠道，写明发布时间、受众和唯一行动要求。按 Mali 批准的上限安排。</p>
             <div class="fields">
               <label>预算上限 THB<input type="number" min="0" step="0.01" id="cap" /></label>
               <label
@@ -209,6 +258,31 @@
             <label>本轮渠道与负责人<input id="owner" /></label>
             <label>邀请草稿 · 修改后重新审核<textarea rows="6" id="draft"></textarea></label>
             <label>核对过的演示或证据编号<input id="proof" placeholder="仅放非敏感的内部编号" /></label>
+            <details>
+              <summary>Mint · 海报草图（可选）</summary>
+              <label
+                >标题、卖点和行动要求<textarea
+                  id="poster"
+                  rows="3"
+                  placeholder="发一张课表，试一次 LINE 选课助手"
+                ></textarea>
+              </label>
+              <label
+                >本地图片，仅预览，不保存或导出<input
+                  id="photo"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+              /></label>
+              <div id="mockup">
+                <b id="posterCompany"></b>
+                <img id="art" hidden alt="已选的本地素材" />
+                <strong id="headline"></strong>
+              </div>
+              <p id="guidelines"></p>
+              <small
+                >仅预览模板排版，不调用出图模型。按品牌要求人工核对原图、版权和成品，需用图时请在上方核对依据中记录定稿版本。</small
+              >
+            </details>
             <div class="row">
               <button id="approve" class="primary">确认本轮选择与稿件</button><span id="status"></span>
             </div>
@@ -229,7 +303,7 @@
               ></textarea>
             </label>
             <pre id="queue"></pre>
-            <h2>Mali · 周复盘</h2>
+            <h2>Pim · 反馈分析</h2>
             <div id="counts"></div>
             <p id="criteria"></p>
             <label
@@ -239,10 +313,22 @@
                 placeholder="哪一步停下了？由谁在什么时间跟进？"
               ></textarea>
             </label>
+            <label
+              >依据真实反馈选择下一步
+              <select id="signal">
+                <option value="">证据不足，继续观察</option>
+                <option value="demand">痛点不成立</option>
+                <option value="channel">渠道或主张不匹配</option>
+                <option value="delivery">首次使用受阻</option>
+                <option value="repeat">已有复用线索，申请复核</option>
+              </select>
+            </label>
             <div id="action" aria-live="polite"></div>
+            <h2>Mali · 资源与决策</h2>
+            <p id="route"></p>
             <label>本轮决定与下轮改变的一项内容<textarea id="decision" rows="2"></textarea></label>
             <div class="row">
-              <button id="download">导出三人交接单</button><button id="next">归档并开下一轮</button>
+              <button id="download">导出六人交接单</button><button id="next">归档并开下一轮</button>
             </div>
             <details>
               <summary>交给 Codex 或 Agent24 的复盘输入</summary>
