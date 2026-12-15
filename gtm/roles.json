@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "steps": [
+    { "id": "message", "name": "信息", "desc": "整理好要说的，做成能看的", "role": "mint" },
+    { "id": "deliver", "name": "传递", "desc": "找到客户，送到他们手里", "role": "beam" },
+    { "id": "feedback", "name": "反馈", "desc": "收回应：成交，或找出卡在哪", "role": "mali" }
+  ],
+  "roles": [
+    { "id": "mint", "name": "Mint", "title": "信息", "step": "message",
+      "actions": [
+        { "id": "icp", "skill": "gtm-research", "label": "整理目标客户画像" },
+        { "id": "offer", "skill": "gtm-research", "label": "起草报价单" },
+        { "id": "site", "skill": "gtm-site", "label": "生成官网" },
+        { "id": "about", "skill": "gtm-site", "label": "生成自我介绍页" },
+        { "id": "poster", "skill": "gtm-poster", "label": "做海报", "input": "主题和要点" }
+      ] },
+    { "id": "beam", "name": "Beam", "title": "传递", "step": "deliver",
+      "actions": [
+        { "id": "find", "skill": "gtm-leads", "label": "从公开网页找客户邮箱", "input": "公司名或网址，一行一个" },
+        { "id": "draft", "skill": "gtm-outreach", "label": "给客户起草邮件" },
+        { "id": "send", "skill": "gtm-outreach", "label": "发送已批准的邮件", "needsApproval": true },
+        { "id": "topic", "skill": "gtm-xhs", "label": "找小红书选题" },
+        { "id": "note", "skill": "gtm-xhs", "label": "写小红书笔记并出图", "input": "选题" }
+      ] },
+    { "id": "mali", "name": "Mali", "title": "反馈", "step": "feedback",
+      "actions": [
+        { "id": "triage", "skill": "gtm-inbox", "label": "收信并归类" },
+        { "id": "reply", "skill": "gtm-inbox", "label": "发送已批准的回复", "needsApproval": true },
+        { "id": "nudge", "skill": "gtm-review", "label": "该跟进谁" },
+        { "id": "weekly", "skill": "gtm-review", "label": "周复盘" }
+      ] }
+  ]
+}

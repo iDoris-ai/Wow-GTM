@@ -147,3 +147,6 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# GTM 工作组的本地数据：线索、草稿、收件、图片，不进仓库
+data

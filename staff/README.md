@@ -1,12 +1,11 @@
-# 电子员工
+# 工作组
 
-岗位、职级、交付物与交还条件以 [gtm-team.md](../docs/gtm-team.md) 为准，本目录只放每位员工的输入输出、交接对象和可用技能，避免重复定义。
+三个角色，对应 GTM 的三段：信息 → 传递 → 反馈。分工以 [gtm/roles.json](../gtm/roles.json) 为准。
 
-| 目录 | 岗位 | 职级 |
-|---|---|---|
-| [ice](ice/) | 线索助理 | Bot 实习生 |
-| [mint](mint/) | 平面设计 | Bot 实习生 |
-| [niran](niran/) | 市场研究 | Pilothouse 专员 |
-| [beam](beam/) | 渠道策划，负责小红书 | Pilothouse 专员 |
-| [pim](pim/) | 反馈分析 | Pilothouse 专员 |
-| [mali](mali/) | 市场推广经理 | Agent24 部门经理 |
+| 角色 | 阶段 | 做什么 | 用到的技能 |
+|---|---|---|---|
+| Mint | 信息 | 整理客户画像和报价，做官网、自我介绍页、海报 | [gtm-research](../skills/gtm-research/SKILL.md)、[gtm-site](../skills/gtm-site/SKILL.md)、[gtm-poster](../skills/gtm-poster/SKILL.md) |
+| Beam | 传递 | 从公开网页找客户邮箱，起草并发送邮件，做小红书 | [gtm-leads](../skills/gtm-leads/SKILL.md)、[gtm-outreach](../skills/gtm-outreach/SKILL.md)、[gtm-xhs](../skills/gtm-xhs/SKILL.md) |
+| Mali | 反馈 | 收信并归类卡在哪，起草回复，有意向的通知创始人，提醒跟进，周复盘 | [gtm-inbox](../skills/gtm-inbox/SKILL.md)、[gtm-review](../skills/gtm-review/SKILL.md) |
+
+发邮件和发回复都要创始人在面板上批准后才执行。有意向的客户由创始人亲自回复。
