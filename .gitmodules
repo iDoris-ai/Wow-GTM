@@ -1,0 +1,3 @@
+[submodule "tools/noi-narrative-engineering"]
+	path = tools/noi-narrative-engineering
+	url = https://github.com/noi-liuchang/dont-storytell.git

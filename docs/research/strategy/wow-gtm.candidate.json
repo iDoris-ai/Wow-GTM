@@ -1,0 +1,34 @@
+{
+  "schema": 3,
+  "title": "Wow-GTM 先卖哪一次判断？",
+  "status": "候选 · 材料薄 · 未经当事人确认",
+  "opening": "仓库里现在只有一句产品定义、一份 Teamily 公开材料的案例，和一页还没被人用过的周循环。没有客户、报价和创始人经历。我建议先押这一条：第一件可交付的东西是「这周的花费改变哪个决定」，不是一份把 32 倍写成方法的手册。注册、访问和付费在那份案例里本来就是分开的；把它们合成一个增长故事，会让后面的渠道模块失去停的理由。",
+  "passages": [
+    {
+      "text": "眼下有两条都能写下去的路。一条是把 Teamily 的 20 个市场、7 个渠道和 32 倍注册收成可复制打法，卖给想要同样曲线的新团队。另一条是先交出指标字典和预算任务书：每个数不准互相代替，每一笔钱要写明它验证什么、结果出来改哪个决定。我建议先走第二条。第一条要等有一支外面的团队真的按字典改过一次开支，才有资格出现在对外句子里。这是顾问建议，不是已经选定的公司身份。"
+    },
+    {
+      "heading": "第一页留给会改决定的人",
+      "text": "建议先用手头这份 Teamily 案例当练习材料，不把它当成客户成果。产出一页给外人看的策略：当前处境、押哪条、今天做什么、什么结果要重想。案例库只在某个动作会改变建议时抽几张卡。例如「把尚未确定的钱说成已经到位」只说明一件事：32 倍、台湾不到 2 万美元、热搜名次，都不能写成已经属于使用 Wow-GTM 的人。检索脚本不证明这些历史判断为真，重大细节仍要打开原始来源。"
+    }
+  ],
+  "next": "当事人先确认或改掉上面的押注。确认之后，下一件亲手可见证的事是：用指标字典和一张预算任务书，把 Teamily 案例里的注册、月访问和付费写成三列，并标出哪一列这次不允许出现在标题里。若写完之后，下一笔虚构预算仍然不知道该停还是该加，这一页就该重写，而不是进入渠道模块。",
+  "note": "Vision 里「谁因此得到更好的选择」有材料支持：读案例的人能分清数。创始人底色没有材料，留空。商业上靠什么收费，仓库未写，不补。",
+  "sources": [
+    {
+      "label": "Wow-GTM README：tools and solution to new starter GTM"
+    },
+    {
+      "label": "Summer Chen, 32× Growth in One Quarter",
+      "url": "https://x.com/i/article/2117522476297011200"
+    },
+    {
+      "label": "Business Wire via Morningstar, 2026-11-03",
+      "url": "https://www.morningstar.com/news/business-wire/20261103047955/teamily-ai-reports-32-quarterly-user-growth-positive-gross-margins-and-strong-global-adoption-of-humanagent-collaboration"
+    },
+    {
+      "label": "案例卡 E018：把尚未确定的钱说成已经到位",
+      "url": "https://www.sec.gov/newsroom/press-releases/2018-226"
+    }
+  ]
+}

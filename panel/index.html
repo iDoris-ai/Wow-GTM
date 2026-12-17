@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>GTM 工作组</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>GTM 工作组</h1>
+    <a class="pending-badge" href="#approvals" id="pending-badge" title="待批准">待批准 <b id="pending-count">0</b></a>
+    <span class="conn" id="conn">连接中…</span>
+  </header>
+
+  <main>
+    <section class="stages" id="stages" aria-label="三个阶段"></section>
+
+    <section class="panel" id="approvals">
+      <h2>待批准 <span class="count" id="approvals-count">0</span></h2>
+      <p class="hint">对外发出的邮件和回复都要先在这里批准。批准后到「传递 / 反馈」列点对应的发送按钮。</p>
+      <div id="approvals-list"></div>
+    </section>
+
+    <section class="panel" id="leads">
+      <h2>客户 <span class="count" id="leads-count">0</span></h2>
+      <div class="blockers" id="blocker-counts"></div>
+      <div class="table-wrap"><table class="leads">
+        <thead><tr><th>公司</th><th>邮箱</th><th>渠道</th><th>阶段</th><th>卡在哪</th><th>对方原话</th><th>备注</th></tr></thead>
+        <tbody id="leads-body"></tbody>
+      </table></div>
+      <details class="add-lead">
+        <summary>手动新增客户</summary>
+        <form id="lead-form">
+          <label>公司 <input name="company" required maxlength="200"></label>
+          <label>网址 <input name="url" type="url" placeholder="https://"></label>
+          <label class="wide">邮箱（一行一个，可在后面空格接来源网址）
+            <textarea name="emails" rows="2" placeholder="hi@acme.com https://acme.com/contact"></textarea></label>
+          <label>渠道 <input name="channel" placeholder="邮件 / 微信 / 小红书…"></label>
+          <label class="wide">备注 <input name="note"></label>
+          <button type="submit">新增</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="panel" id="runs">
+      <h2>运行记录</h2>
+      <div id="runs-list"></div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer" hidden>
+    <header>
+      <h2 id="drawer-title">对话</h2>
+      <button type="button" class="ghost" id="drawer-new" title="开始新对话">新对话</button>
+      <button type="button" class="ghost" id="drawer-close" aria-label="关闭">✕</button>
+    </header>
+    <div class="messages" id="drawer-messages"></div>
+    <form id="chat-form">
+      <textarea name="message" rows="3" placeholder="想问 TA 什么？Ctrl/⌘+Enter 发送" required></textarea>
+      <button type="submit" id="chat-send">发送</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

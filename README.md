@@ -1,2 +1,43 @@
 # Wow-GTM
-Yes, it is a set of tools and solution to new starter GTM
+
+本机上的 GTM 工作组面板。创始人只看这一块屏幕：三个电子员工从公开网页找十来个潜在客户的邮箱，一对一写信，收信并起草回复，有意向的推到 Telegram 由创始人亲自回；同时做官网、自我介绍页、海报和小红书。
+
+## 启动
+
+在仓库根目录运行：
+
+```
+node server/index.mjs
+```
+
+浏览器打开 http://127.0.0.1:8731/ 。服务只监听本机。
+
+## 面板
+
+GTM 就是三段循环：把信息整理好，传递给客户，收反馈；能成就成交，不成就找出卡在哪，改了再来。面板按这三段排。
+
+- **三列**：信息、传递、反馈。每列一个角色，下面是它能做的动作。
+- **让它干活**：点动作按钮，本机的 Claude Code 按对应技能执行。
+- **和 TA 聊**：跟角色改稿、追问。聊天不代替批准。
+- **待批准箱**：发邮件和发回复先排在这里，创始人批准后才发出。
+- **客户表**：每个客户一行，记录发送渠道、对方原话和卡在哪。
+
+## 角色
+
+| 角色 | 阶段 | 做什么 |
+|---|---|---|
+| Mint | 信息 | 客户画像、报价、官网、自我介绍页、海报 |
+| Beam | 传递 | 找客户邮箱、起草并发送邮件、小红书 |
+| Mali | 反馈 | 收信归类、起草回复、通知有意向的客户、提醒跟进、周复盘 |
+
+分工和技能见 [staff/](staff/README.md)，注册表是 [gtm/roles.json](gtm/roles.json)，设计见 [docs/workgroup.md](docs/workgroup.md)。
+
+## 数据
+
+业务数据在仓库根目录的 `data/`（已 gitignore，不进仓库）：`leads.json`、`approvals.json`、`runs.json`，以及 `outbox/`、`inbox/`、`posters/`、`xhs/`、`site/`。
+
+## 调研与历史材料
+
+- [初创开源 GTM 仓库调研](reports/初创开源GTM仓库调研.md)
+- [调研材料](docs/research/README.md)
+- [早期六人岗位说明](docs/gtm-team.md)（历史材料；现行分工以 `gtm/roles.json` 为准）
